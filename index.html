@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kompleksowe remonty mieszkań, domów i biur w Polsce. Solidnie i szybko.">
+<title>VIROM Remonty</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #fff; color: #333; }
+header { background: #ff6600; color: white; padding: 20px; text-align: center; }
+header h1 { margin: 0; }
+section { padding: 20px; max-width: 800px; margin: auto; }
+h2 { color: #ff6600; }
+.buttons { margin-top: 20px; }
+.button { display: inline-block; background: #ff6600; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-right: 10px; }
+form { margin-top: 20px; display: flex; flex-direction: column; }
+input, textarea { padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; }
+input[type="submit"] { background: #ff6600; color: white; border: none; cursor: pointer; }
+.portfolio img { width: 100%; max-width: 250px; margin: 10px; border-radius: 5px; }
+.lang-switch { margin-top: 10px; }
+.lang-switch button { margin-right: 5px; padding: 5px 10px; cursor: pointer; }
+</style>
+<script>
+function switchLang(lang){
+  document.querySelectorAll('[data-lang]').forEach(el=>{
+    el.style.display = el.dataset.lang===lang?'block':'none';
+  });
+}
+</script>
+</head>
+<body>
+
+<header>
+  <h1>VIROM Remonty</h1>
+  <p data-lang="pl">Kompleksowe remonty mieszkań, domów i biur w Polsce. Solidnie i szybko.</p>
+  <p data-lang="ua" style="display:none">Капітальний ремонт квартир, будинків та офісів у Польщі. Надійно та швидко.</p>
+  <p data-lang="ru" style="display:none">Капитальный ремонт квартир, домов и офисов в Польше. Надежно и быстро.</p>
+
+  <div class="lang-switch">
+    <button onclick="switchLang('pl')">PL</button>
+    <button onclick="switchLang('ua')">UA</button>
+    <button onclick="switchLang('ru')">RU</button>
+  </div>
+</header>
+
+<section>
+  <h2 data-lang="pl">Nasze usługi</h2>
+  <h2 data-lang="ua" style="display:none">Наші послуги</h2>
+  <h2 data-lang="ru" style="display:none">Наши услуги</h2>
+  <ul>
+    <li data-lang="pl">Remonty mieszkań</li>
+    <li data-lang="pl">Remonty domów</li>
+    <li data-lang="pl">Remonty biur</li>
+    <li data-lang="pl">Prace pod klucz</li>
+
+    <li data-lang="ua" style="display:none">Ремонт квартир</li>
+    <li data-lang="ua" style="display:none">Ремонт будинків</li>
+    <li data-lang="ua" style="display:none">Ремонт офісів</li>
+    <li data-lang="ua" style="display:none">Роботи під ключ</li>
+
+    <li data-lang="ru" style="display:none">Ремонт квартир</li>
+    <li data-lang="ru" style="display:none">Ремонт домов</li>
+    <li data-lang="ru" style="display:none">Ремонт офисов</li>
+    <li data-lang="ru" style="display:none">Работы под ключ</li>
+  </ul>
+</section>
+
+<section>
+  <h2 data-lang="pl">Kontakt</h2>
+  <h2 data-lang="ua" style="display:none">Контакт</h2>
+  <h2 data-lang="ru" style="display:none">Контакт</h2>
+
+  <div class="buttons">
+    <a href="https://wa.me/48736117111" class="button" target="_blank">WhatsApp</a>
+    <a href="https://t.me/wv2006geta" class="button" target="_blank">Telegram</a>
+  </div>
+
+  <form action="mailto:wv2006geta@gmail.com" method="post" enctype="text/plain">
+    <input type="text" name="name" placeholder="Twoje imię / Ваше ім’я / Ваше имя" required>
+    <input type="email" name="email" placeholder="Twój email / Ваш email" required>
+    <textarea name="message" placeholder="Twoja wiadomość / Ваше повідомлення / Ваше сообщение" rows="4" required></textarea>
+    <input type="submit" value="Wyślij / Відправити / Отправить">
+  </form>
+
+  <h3>Płatność</h3>
+  <!-- Кнопка Przelewy24 (тестова, вставити свої дані) -->
+  <form method="POST" action="https://secure.przelewy24.pl/trnRequest" target="_blank">
+    <input type="hidden" name="p24_merchant_id" value="TWÓJ_MERCHANT_ID">
+    <input type="hidden" name="p24_pos_id" value="TWÓJ_POS_ID">
+    <input type="hidden" name="p24_session_id" value="UNIKALNY_ID_SESIJI">
+    <input type="hidden" name="p24_amount" value="10000"> <!-- kwota w groszach -->
+    <input type="hidden" name="p24_currency" value="PLN">
+    <input type="hidden" name="p24_description" value="Usługa remontu">
+    <input type="submit" value="Zapłać przez Przelewy24" class="button">
+  </form>
+</section>
+
+<section>
+  <h2 data-lang="pl">Portfolio</h2>
+  <h2 data-lang="ua" style="display:none">Портфоліо</h2>
+  <h2 data-lang="ru" style="display:none">Портфолио</h2>
+
+  <div class="portfolio">
+    <img src="images/1.jpg" alt="Przykład remontu 1">
+    <img src="images/2.jpg" alt="Przykład remontu 2">
+    <img src="images/3.jpg" alt="Przykład remontu 3">
+  </div>
+</section>
+
+<footer style="text-align:center; padding:20px; background:#eee;">
+  <p>VIROM Remonty &copy; 2025</p>
+</footer>
+
+</body>
+</html>
